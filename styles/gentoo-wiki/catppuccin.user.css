@@ -2,7 +2,7 @@
 @name Gentoo Wiki Catppuccin
 @namespace github.com/catppuccin/userstyles/styles/gentoo-wiki
 @homepageURL https://github.com/catppuccin/userstyles/tree/main/styles/gentoo-wiki
-@version 0.0.1
+@version 0.2.0
 @updateURL https://github.com/catppuccin/userstyles/raw/main/styles/gentoo-wiki/catppuccin.user.css
 @supportURL https://github.com/catppuccin/userstyles/issues?q=is%3Aopen+is%3Aissue+label%3Agentoo-wiki
 @description Soothing pastel theme for the Gentoo Wiki!
@@ -16,10 +16,6 @@
 ==/UserStyle== */
 
 @-moz-document domain('wiki.gentoo.org') {
-  /* This section applies the light/dark themes automatically based on the user's system theme.
-     Use the below example CSS to start if the website you are theming doesn't have a light/dark mode toggle.
-     For an actual example of this, see https://github.com/catppuccin/userstyles/blob/39288b593278e5efa48007d5fc001292cf910672/styles/brave-search/catppuccin.user.css#L16-L29.
-  */
   @media (prefers-color-scheme: light) {
     :root {
       #catppuccin(@lightFlavor, @accentColor);
@@ -31,14 +27,6 @@
     }
   }
 
-  /* If the website you are theming *does* have a light/dark mode toggle,
-     you can conditionally enable light/dark flavors by targeting whatever
-     attribute that website uses to indicate the theme. *The example below gives you an idea of what
-     to look for. The website you are theming may use a class-based approach (e.g. :root.theme-dark),
-     or any of the myriad of other methods like this.*
-     Use the below example CSS to start if this is the case.
-     For an actual example of this, see https://github.com/catppuccin/userstyles/blob/39288b593278e5efa48007d5fc001292cf910672/styles/youtube/catppuccin.user.css#L21-L30.
-  */
   :root[data-theme="dark"] {
     #catppuccin(@darkFlavor, @accentColor);
   }
@@ -88,216 +76,1466 @@
       }
     }
 
-    /* wiki page */
-    ::selection {
-        background-color: @surface2
+    /* ===== Base body and text ===== */
+    body {
+      background-color: @base !important;
+      color: @text !important;
+      border-top-color: @accent-color !important;
     }
 
-    body,
-    tbody,
-    caption,
-    .mw-pt-languages-list,
-    .toc,
-    .mw-pt-languages-label,
-    .btn,
+    /* Main content area */
     .mw-body,
     .col-md-12,
-    .mw-prefs-buttons {
-        background-color: @base !important;
-        color: @text;
+    #mw-content-text,
+    .mw-body-content,
+    .mw-parser-output,
+    .mw-content-ltr {
+      background-color: @base !important;
+      color: @text !important;
     }
 
-    .box-caption {
-        background-color: @mantle;
+    /* Headings */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .mw-headline {
+      color: @text !important;
     }
 
-    .nav,
-    .navbar-nav,
-    .collapse,
-    .navbar-collapse,
-    .navbar-main-collapse,
-    .navbar,
-    .navbar-grey,
-    .navbar-stick,
-    .ca-viewsource,
-    .selected,
-    .active,
-    .dropdown-menu,
-    .catlinks,
-    .panel-title,
-    .panel-heading,
-    .panel-footer,
-    .well,
-    .well-sm,
-    .list-group-item,
-    .input-group,
-    .rcfilters-container,
-    .mw-rcfilters-container,
-    .alert,
-    .gw-box,
-    .thumbinner {
-        background-color: @mantle !important;
-        color: @text !important;
-        border: none;
+    /* h2 bottom border line — from site.styles: .mw-body h2{border-bottom:1px solid #e1e1e1} */
+    .mw-body h2,
+    .mw-body-content h2 {
+      border-bottom-color: @surface1 !important;
     }
 
-    input {
-        color: @text;
+    /* hr in content */
+    .mw-body-content hr {
+      border-top-color: @surface1 !important;
     }
 
-    .oo-ui-fieldLayout-header {
-        background-color: @base;
+    .firstHeading,
+    #firstHeading,
+    .first-header {
+      color: @accent-color !important;
+    }
+
+    /* Paragraphs and general text */
+    p,
+    li,
+    dd,
+    dt {
+      color: @text;
+    }
+
+    /* ===== Tyrian navbar (top purple bar) ===== */
+    /*
+     * The original uses a gradient from #54487A to #493f6a.
+     * Using mantle with a subtle gradient ensures legibility
+     * regardless of which accent color is chosen.
+     */
+    .tyrian-navbar {
+      background-image: linear-gradient(
+        to bottom,
+        @mantle 0%,
+        darken(@mantle, 3%) 100%
+      ) !important;
+      border-color: transparent !important;
+    }
+
+    .tyrian-navbar .navbar-nav a,
+    .tyrian-navbar .navbar-nav .nav-link,
+    .tyrian-navbar .navbar-brand,
+    .tyrian-navbar .navbar-text {
+      color: @text !important;
+    }
+
+    .tyrian-navbar .navbar-nav .active > a,
+    .tyrian-navbar .navbar-nav .active > .nav-link {
+      background-color: @surface0 !important;
+      color: @accent-color !important;
+    }
+
+    .tyrian-navbar .navbar-nav a:hover,
+    .tyrian-navbar .navbar-nav a:focus,
+    .tyrian-navbar .navbar-nav .nav-link:hover,
+    .tyrian-navbar .navbar-nav .nav-link:focus {
+      background-color: @surface0 !important;
+      color: @accent-color !important;
+    }
+
+    .tyrian-navbar .navbar-toggler {
+      border-color: @surface2 !important;
+    }
+
+    .tyrian-navbar .navbar-toggler .icon-bar {
+      background-color: @text !important;
+    }
+
+    /* Inline search in navbar */
+    .inlinesearch > .input-group > .input-group-prepend > span,
+    .inlinesearch > .input-group > input {
+      background-color: @surface0 !important;
+      color: @text !important;
+      border-color: transparent !important;
+    }
+
+    .inlinesearch > .input-group > input::placeholder {
+      color: @overlay1 !important;
+    }
+
+    /* ===== Site title bar ===== */
+    /* Maps: $gentoo-purple-grey #DDDAEC -> @mantle */
+    .site-title {
+      background-image: linear-gradient(
+        to bottom,
+        darken(@mantle, 3%) 0%,
+        @mantle 20%
+      ) !important;
+      background-color: @mantle !important;
+    }
+
+    .site-title .row {
+      background-color: transparent !important;
     }
 
     .site-label {
-        background-color: @accent-color;
-        color: @crust !important
+      background-color: @accent-color !important;
+      color: @crust !important;
     }
 
-    a:hover, a:focus, a:active {
-        background-color: @crust !important;
+    .logo,
+    .site-logo {
+      color: @text !important;
     }
 
-    footer,
-    .container {
-        background-color: @crust;
-        color: @text;
-        border: none;
+    /* Site title buttons */
+    .get-gentoo {
+      background-color: @accent-color !important;
+      border-color: @accent-color !important;
+      color: @crust !important;
     }
 
-    .btn {
-        border: none;
+    .gentoo-org-sites {
+      background-color: @surface0 !important;
+      border-color: @surface1 !important;
+      color: @text !important;
     }
 
-    .site-title {
-        background-image: linear-gradient(to bottom, @crust 0%, @crust 100%);
+    .gentoo-org-sites:hover,
+    .gentoo-org-sites:focus,
+    .gentoo-org-sites:active {
+      background-color: @surface1 !important;
+      border-color: @surface2 !important;
+      color: @text !important;
     }
 
-    pre, .cmd-box, code {
-        background-color: @crust;
-        color: @text !important;
-        border: none;
+    /* ===== Secondary (grey) navbar ===== */
+    /* Maps: $navbar-grey-bg #E1E1E1 -> @mantle */
+    .navbar-grey {
+      background-color: @mantle !important;
+      border-color: transparent !important;
     }
 
-
-    tr, td, th {
-        background-color: @mantle !important;
-        color: @text !important;
-        border: none !important;
+    .navbar-grey a:link,
+    .navbar-grey a:visited {
+      color: @text !important;
     }
 
+    .navbar-grey a:hover,
+    .navbar-grey a:focus {
+      background-color: @surface0 !important;
+      color: @accent-color !important;
+    }
+
+    .navbar-grey ul.nav li.active {
+      background-color: @base !important;
+    }
+
+    .navbar-grey .navbar-toggler {
+      border-color: @accent-color !important;
+    }
+
+    /* Navbar form (search box) */
+    .navbar-form .form-control,
+    .navbar-form .searchButton {
+      background-color: @surface0 !important;
+      border-color: @surface1 !important;
+      color: @text !important;
+    }
+
+    .navbar-form .searchButton:hover {
+      background-color: @surface1 !important;
+    }
+
+    /* ===== Links ===== */
+    /* Maps: $link-color #36B -> @blue, $visited-link-color #884888 -> @mauve */
     a {
-        color: @blue !important;
-        text-decoration: none;
+      color: @blue !important;
+    }
+
+    a:visited {
+      color: @mauve !important;
+    }
+
+    a:hover,
+    a:focus,
+    a:active {
+      color: @sapphire !important;
+    }
+
+    /* Red links (non-existent pages) */
+    a.new,
+    a.new:visited {
+      color: @red !important;
+    }
+
+    /* ===== Inline-styled package links ===== */
+    /*
+     * Gentoo Wiki uses inline style="color: MidnightBlue" on package name
+     * spans inside .plainlinks. We must use !important to override.
+     */
+    .plainlinks a span[style*="MidnightBlue"],
+    .plainlinks a span[style*="midnightblue"],
+    .plainlinks a span[style*="monospace"] {
+      color: @sapphire !important;
+    }
+
+    /* Package icon (fa-hdd-o with inline style="color: grey") */
+    .plainlinks span.fa[style*="color: grey"],
+    .plainlinks span.fa[style*="color:grey"] {
+      color: @overlay0 !important;
+    }
+
+    /* ===== Inline-styled code/file references ===== */
+    /*
+     * Gentoo Wiki uses inline style="color: #3c763d" for file path and
+     * variable references (monospace green text in prose).
+     */
+    span[style*="color: #3c763d"],
+    span[style*="color:#3c763d"] {
+      color: @green !important;
+    }
+
+    /* Inline command references (bold monospace, style has font-weight: bold) */
+    span.tripleclick-separator {
+      color: @text !important;
+    }
+
+    /* ===== Dropdown menus ===== */
+    .dropdown-menu {
+      background-color: @surface0 !important;
+      border-color: @surface1 !important;
+    }
+
+    .dropdown-menu > li > a {
+      color: @text !important;
+    }
+
+    .dropdown-menu > .active > a,
+    .dropdown-menu > .active > a:hover,
+    .dropdown-menu > .active > a:focus {
+      background-color: @accent-color !important;
+      color: @crust !important;
+    }
+
+    .dropdown-menu > li > a:hover,
+    .dropdown-menu > li > a:focus {
+      background-color: @surface1 !important;
+      color: @text !important;
+    }
+
+    .dropdown-menu .divider {
+      background-color: @surface1 !important;
+    }
+
+    /* ===== Main container ===== */
+    /*
+     * .container appears inside .site-title, .navbar-grey, footer,
+     * and the main content area. Only the main content one should
+     * be @base; the others must inherit their parent's background.
+     */
+    .site-title .container,
+    .navbar-grey .container,
+    .tyrian-navbar .container,
+    footer .container {
+      background-color: transparent !important;
+    }
+
+    .mw-body .container,
+    body > .container {
+      background-color: @base !important;
+      color: @text !important;
+    }
+
+    /* Ensure the full-width row inside navbar-grey doesn't leak color */
+    .navbar-grey .row,
+    .site-title .row {
+      background-color: transparent !important;
+    }
+
+    /* ===== Resources sidebar (list-group) ===== */
+    /*
+     * The Resources header uses inline style="background-color: #463C65".
+     * Override it with attribute selector.
+     */
+    .list-group-item[style*="background-color: #463C65"],
+    .list-group-item[style*="background-color:#463C65"] {
+      background-color: @accent-color !important;
+      color: @crust !important;
+    }
+
+    .list-group-item {
+      background-color: @mantle !important;
+      border-color: @surface0 !important;
+      color: @text !important;
+    }
+
+    .list-group-item.active,
+    .list-group-item.active:hover,
+    .list-group-item.active:focus {
+      background-color: @accent-color !important;
+      border-color: @accent-color !important;
+      color: @crust !important;
+    }
+
+    a.list-group-item:hover,
+    a.list-group-item:focus,
+    button.list-group-item:hover,
+    button.list-group-item:focus {
+      background-color: @surface0 !important;
+      color: @text !important;
+    }
+
+    .list-group-item .fa {
+      color: @accent-color !important;
+    }
+
+    /* ===== Content tables ===== */
+    table {
+      color: @text;
+    }
+
+    .wikitable,
+    .table,
+    table.table {
+      background-color: @base !important;
+      color: @text !important;
+      border-color: @surface0 !important;
+    }
+
+    .wikitable > thead > tr > th,
+    .wikitable > tbody > tr > th,
+    .wikitable > tr > th,
+    .table > thead > tr > th,
+    .table > tbody > tr > th,
+    .table > tr > th,
+    table.table > thead > tr > th,
+    table.table > tbody > tr > th,
+    table.table > tr > th {
+      background-color: @mantle !important;
+      color: @text !important;
+      border-color: @surface0 !important;
+    }
+
+    .wikitable > thead > tr > td,
+    .wikitable > tbody > tr > td,
+    .wikitable > tr > td,
+    .table > thead > tr > td,
+    .table > tbody > tr > td,
+    .table > tr > td,
+    table.table > thead > tr > td,
+    table.table > tbody > tr > td,
+    table.table > tr > td {
+      background-color: @base !important;
+      color: @text !important;
+      border-color: @surface0 !important;
+    }
+
+    /* table-bordered (vertical + horizontal lines) */
+    .table-bordered {
+      border-color: @surface0 !important;
+    }
+
+    .table-bordered > thead > tr > th,
+    .table-bordered > thead > tr > td,
+    .table-bordered > tbody > tr > th,
+    .table-bordered > tbody > tr > td {
+      border-color: @surface0 !important;
+    }
+
+    /* Wikitable borders (both headered and headerless) */
+    .wikitable {
+      border-color: @surface0 !important;
+    }
+
+    .wikitable > thead > tr > th,
+    .wikitable > tbody > tr > th,
+    .wikitable > tr > th {
+      border-color: @surface0 !important;
+    }
+
+    .wikitable > thead > tr > td,
+    .wikitable > tbody > tr > td,
+    .wikitable > tr > td {
+      border-color: @surface0 !important;
+    }
+
+    /* table-condensed inherits; no extra needed */
+
+    /* Striped table rows */
+    .table-striped > tbody > tr:nth-of-type(odd) > td,
+    .table-striped > tbody > tr:nth-of-type(odd) > th {
+      background-color: @mantle !important;
+    }
+
+    caption {
+      color: @subtext1 !important;
+    }
+
+    /* USE flag table */
+    .gp-panel {
+      border-color: @surface1 !important;
+    }
+
+    .gp-panel-heading {
+      background-color: @mantle !important;
+      border-color: @surface1 !important;
+      color: @text !important;
+    }
+
+    .gp-panel-footer {
+      background-color: @mantle !important;
+      border-color: @surface1 !important;
+      color: @subtext0 !important;
+    }
+
+    .gp-pkg-desc {
+      color: @subtext1 !important;
+    }
+
+    .gp-useflag-table code {
+      color: @teal !important;
+      background-color: @surface0 !important;
+    }
+
+    /* ===== Table of contents ===== */
+    .toc,
+    #toc {
+      background-color: @surface0 !important;
+      border-color: @surface1 !important;
+      color: @text !important;
+    }
+
+    .toc a,
+    #toc a {
+      color: @blue !important;
     }
 
     .tocnumber {
-        color: @base;
+      color: @subtext0 !important;
     }
 
-    .label {
-        background-color: @accent-color !important;
-        color: @crust !important
+    .toctitle h2,
+    .toc .toctitle {
+      color: @text !important;
     }
 
-    .dropdown-menu > .active > a {
-        background-color: @mantle
+    .toctogglelabel {
+      color: @blue !important;
     }
 
-    span {
-        color: @text !important;
+    /* ===== Code blocks and preformatted text ===== */
+    /* Maps: $code-color #3e355a -> @text, $code-bg #eee -> @surface0 */
+    pre {
+      background-color: @mantle !important;
+      color: @text !important;
+      border-color: @surface0 !important;
     }
 
-    .tyrian-navbar {
-        background-image: linear-gradient(to bottom, @mantle 0%, @mantle 100%);
-        color: @text;
-        border: none;
+    code,
+    tt {
+      background-color: @surface0 !important;
+      color: @text !important;
+      border-color: @surface1 !important;
     }
 
-    /* home page */
-    .jumbotron, .jumbotron-fluid {
-        background-color: @crust !important;
+    /* ===== cmd-box (terminal command blocks) ===== */
+    /*
+     * cmd-box uses inline styles on <code> elements:
+     *   root prompt: style="color: #ef2929" (red)
+     *   user prompt: style="color: #4E9A06" (green)
+     *   prompt symbol: <span style="color:royalblue;"> (# or $)
+     *   command text: plain <code> with no style
+     */
+    .cmd-box {
+      background-color: @mantle !important;
+      border-color: @surface0 !important;
     }
 
-    .form-control, .oo-ui-inputWidget-input {
-        background-color: @base;
-        border: none;
+    .cmd-box code {
+      background-color: @mantle !important;
+      color: @text !important;
     }
 
-    .mw-changeslist-legend, .mw-collapsible {
-        background-color: @mantle;
-        color: @text;
+    /* Root prompt — override inline style="color: #ef2929" */
+    .cmd-box code[style*="color: #ef2929"],
+    .cmd-box code[style*="color:#ef2929"] {
+      color: @red !important;
     }
 
+    /* User prompt — override inline style="color: #4E9A06" */
+    .cmd-box code[style*="color: #4E9A06"],
+    .cmd-box code[style*="color:#4E9A06"] {
+      color: @green !important;
+    }
+
+    /* Prompt symbol (# $) — override inline style="color:royalblue" */
+    .cmd-box code span[style*="royalblue"] {
+      color: @blue !important;
+    }
+
+    /* ===== box-caption (FILE / CODE / KERNEL labels) ===== */
+    /*
+     * Uses inline style="background-color: #54487A" on .label
+     * and inline style="color: #54487A" on the code path element.
+     */
+    .box-caption {
+      background-color: @surface0 !important;
+      color: @text !important;
+      border-bottom-color: @surface1 !important;
+    }
+
+    .box-caption .label,
+    .box-caption .label[style] {
+      background-color: @accent-color !important;
+      color: @crust !important;
+    }
+
+    .box-caption code,
+    .box-caption code[style] {
+      color: @accent-color !important;
+      background-color: transparent !important;
+    }
+
+    /* ===== mw-highlight (Pygments syntax highlighting) ===== */
+    /*
+     * Catppuccin color mapping for Pygments token classes.
+     * Original colors from the default Pygments style on the wiki.
+     */
+    .mw-highlight,
+    .mw-highlight pre {
+      background-color: @mantle !important;
+      color: @text !important;
+    }
+
+    /* Comments: #408080 -> @overlay1 */
+    .mw-highlight .c,
+    .mw-highlight .ch,
+    .mw-highlight .cm,
+    .mw-highlight .cpf,
+    .mw-highlight .c1,
+    .mw-highlight .cs {
+      color: @overlay1 !important;
+    }
+
+    /* Preprocessor: #BC7A00 -> @peach */
+    .mw-highlight .cp {
+      color: @peach !important;
+    }
+
+    /* Error: border red -> @red */
+    .mw-highlight .err {
+      color: @red !important;
+    }
+
+    /* Keywords: #008000 -> @mauve */
+    .mw-highlight .k,
+    .mw-highlight .kc,
+    .mw-highlight .kd,
+    .mw-highlight .kn,
+    .mw-highlight .kr,
+    .mw-highlight .kp,
+    .mw-highlight .nt {
+      color: @mauve !important;
+    }
+
+    /* Keyword type: #B00040 -> @yellow */
+    .mw-highlight .kt {
+      color: @yellow !important;
+    }
+
+    /* Operators: #666666 -> @sky */
+    .mw-highlight .o,
+    .mw-highlight .ow {
+      color: @sky !important;
+    }
+
+    /* Strings: #BA2121 -> @green */
+    .mw-highlight .s,
+    .mw-highlight .sa,
+    .mw-highlight .sb,
+    .mw-highlight .sc,
+    .mw-highlight .dl,
+    .mw-highlight .s2,
+    .mw-highlight .sh,
+    .mw-highlight .s1,
+    .mw-highlight .sx {
+      color: @green !important;
+    }
+
+    /* String doc: #BA2121 -> @green, italic */
+    .mw-highlight .sd {
+      color: @green !important;
+    }
+
+    /* String escape: #BB6622 -> @peach */
+    .mw-highlight .se {
+      color: @peach !important;
+    }
+
+    /* String interpol: #BB6688 -> @pink */
+    .mw-highlight .si,
+    .mw-highlight .sr {
+      color: @pink !important;
+    }
+
+    /* String symbol: #19177C -> @blue */
+    .mw-highlight .ss {
+      color: @blue !important;
+    }
+
+    /* Names attribute: #7D9029 -> @yellow */
+    .mw-highlight .na {
+      color: @yellow !important;
+    }
+
+    /* Names builtin: #008000 -> @teal */
+    .mw-highlight .nb,
+    .mw-highlight .bp {
+      color: @teal !important;
+    }
+
+    /* Names class: #0000FF -> @blue bold */
+    .mw-highlight .nc,
+    .mw-highlight .nn {
+      color: @blue !important;
+    }
+
+    /* Names constant: #880000 -> @peach */
+    .mw-highlight .no {
+      color: @peach !important;
+    }
+
+    /* Names decorator: #AA22FF -> @mauve */
+    .mw-highlight .nd {
+      color: @mauve !important;
+    }
+
+    /* Names entity: #999999 -> @subtext0 */
+    .mw-highlight .ni {
+      color: @subtext0 !important;
+    }
+
+    /* Names exception: #D2413A -> @red bold */
+    .mw-highlight .ne {
+      color: @red !important;
+    }
+
+    /* Names function: #0000FF -> @blue */
+    .mw-highlight .nf,
+    .mw-highlight .fm {
+      color: @blue !important;
+    }
+
+    /* Names label: #A0A000 -> @yellow */
+    .mw-highlight .nl {
+      color: @yellow !important;
+    }
+
+    /* Names variable: #19177C -> @lavender */
+    .mw-highlight .nv,
+    .mw-highlight .vc,
+    .mw-highlight .vg,
+    .mw-highlight .vi,
+    .mw-highlight .vm {
+      color: @lavender !important;
+    }
+
+    /* Numbers: #666666 -> @peach */
+    .mw-highlight .m,
+    .mw-highlight .mb,
+    .mw-highlight .mf,
+    .mw-highlight .mh,
+    .mw-highlight .mi,
+    .mw-highlight .mo,
+    .mw-highlight .il {
+      color: @peach !important;
+    }
+
+    /* Whitespace: #bbbbbb -> keep subtle */
+    .mw-highlight .w {
+      color: @surface2 !important;
+    }
+
+    /* Generic diff: added green, deleted red */
+    .mw-highlight .gi {
+      color: @green !important;
+    }
+    .mw-highlight .gd {
+      color: @red !important;
+    }
+
+    /* Generic heading / subheading */
+    .mw-highlight .gh {
+      color: @blue !important;
+    }
+    .mw-highlight .gu {
+      color: @mauve !important;
+    }
+
+    /* Generic output / traceback */
+    .mw-highlight .go {
+      color: @subtext0 !important;
+    }
+    .mw-highlight .gt {
+      color: @blue !important;
+    }
+
+    /* Generic prompt */
+    .mw-highlight .gp {
+      color: @blue !important;
+    }
+
+    /* Generic error */
+    .mw-highlight .gr {
+      color: @red !important;
+    }
+
+    /* Highlight line */
+    .mw-highlight .hll {
+      background-color: @surface0 !important;
+    }
+
+    /* Line numbers */
+    .mw-highlight .lineno {
+      color: @overlay0 !important;
+    }
+
+    td.linenos pre {
+      color: @overlay0 !important;
+      background-color: @surface0 !important;
+    }
+
+    /* ===== Gentoo wiki boxes (tip, warning, important, note) ===== */
+    /*
+     * Structure: <div class="alert alert-success gw-box"> for tip
+     *            <div class="alert alert-info gw-box"> for note
+     *            <div class="alert alert-warning gw-box"> for warning
+     *            <div class="alert alert-danger gw-box"> for important
+     *
+     * Some gw-box have inline style="background-color: #f5f5f5; border-color: #b8adde; color: #4d4370"
+     * or style="background-color: #e1e1e1" — must override with !important.
+     */
+    .alert.gw-box,
+    .alert.gw-box[style] {
+      color: @text !important;
+    }
+
+    .alert-success.gw-box,
+    .alert-success.gw-box[style] {
+      background-color: fade(@green, 12%) !important;
+      border-color: @green !important;
+    }
+
+    .alert-info.gw-box,
+    .alert-info.gw-box[style] {
+      background-color: fade(@blue, 12%) !important;
+      border-color: @blue !important;
+    }
+
+    .alert-warning.gw-box,
+    .alert-warning.gw-box[style] {
+      background-color: fade(@yellow, 12%) !important;
+      border-color: @yellow !important;
+    }
+
+    .alert-danger.gw-box,
+    .alert-danger.gw-box[style] {
+      background-color: fade(@red, 12%) !important;
+      border-color: @red !important;
+    }
+
+    /* Plain gw-box with no alert-* subclass (e.g. Wiki Help overview box)
+     * — has inline style="background-color: #e1e1e1" */
+    .alert.gw-box:not(.alert-success):not(.alert-info):not(.alert-warning):not(.alert-danger),
+    .alert.gw-box:not(.alert-success):not(.alert-info):not(.alert-warning):not(.alert-danger)[style] {
+      background-color: @surface0 !important;
+      border-color: @surface1 !important;
+      color: @text !important;
+    }
+
+    /* Bold label in gw-box (Tip / Note / Warning / Important) */
+    .alert-success.gw-box strong {
+      color: @green !important;
+    }
+    .alert-info.gw-box strong {
+      color: @blue !important;
+    }
+    .alert-warning.gw-box strong {
+      color: @yellow !important;
+    }
+    .alert-danger.gw-box strong {
+      color: @red !important;
+    }
+
+    /* Icons inside gw-box */
+    .gw-box .fa {
+      color: inherit !important;
+    }
+
+    /* Generic alert fallback */
+    .alert:not(.gw-box) {
+      color: @text !important;
+      border-color: @surface1 !important;
+      background-color: @surface0 !important;
+    }
+
+    /* ===== Printfooter ===== */
+    .printfooter {
+      color: @subtext0 !important;
+    }
+
+    /* ===== Category links ===== */
+    .catlinks {
+      background-color: @mantle !important;
+      border-color: @surface0 !important;
+      color: @text !important;
+    }
+
+    .catlinks a {
+      color: @blue !important;
+    }
+
+    /* ===== Panels ===== */
+    .panel {
+      border-color: @surface1 !important;
+    }
+
+    .panel-default > .panel-heading,
+    .panel-heading {
+      background-color: @mantle !important;
+      border-color: @surface1 !important;
+      color: @text !important;
+    }
+
+    .panel-title {
+      color: @text !important;
+    }
+
+    .panel-body {
+      background-color: @base !important;
+      color: @text !important;
+    }
+
+    .panel-footer {
+      background-color: @mantle !important;
+      border-color: @surface1 !important;
+      color: @subtext0 !important;
+    }
+
+    /* ===== Wells ===== */
+    .well,
+    .well-sm,
+    .well-lg {
+      background-color: @surface0 !important;
+      border-color: @surface1 !important;
+      color: @text !important;
+    }
+
+    /* ===== Badges and labels ===== */
+    .label,
+    .badge {
+      color: @crust !important;
+    }
+
+    .label-default,
+    .badge-secondary {
+      background-color: @overlay0 !important;
+    }
+
+    .label-primary,
+    .badge-primary {
+      background-color: @accent-color !important;
+    }
+
+    .label-success,
+    .badge-success {
+      background-color: @green !important;
+    }
+
+    .label-info,
+    .badge-info {
+      background-color: @sapphire !important;
+    }
+
+    .label-warning,
+    .badge-warning {
+      background-color: @yellow !important;
+      color: @crust !important;
+    }
+
+    .label-danger,
+    .badge-danger {
+      background-color: @red !important;
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+      border-color: @surface1 !important;
+    }
+
+    .btn-default,
+    .btn-secondary {
+      background-color: @surface0 !important;
+      color: @text !important;
+      border-color: @surface1 !important;
+    }
+
+    .btn-default:hover,
+    .btn-secondary:hover {
+      background-color: @surface1 !important;
+      color: @text !important;
+    }
+
+    .btn-primary {
+      background-color: @accent-color !important;
+      border-color: @accent-color !important;
+      color: @crust !important;
+    }
+
+    .btn-primary:hover {
+      background-color: darken(@accent-color, 8%) !important;
+      border-color: darken(@accent-color, 8%) !important;
+      color: @crust !important;
+    }
+
+    .btn-success {
+      background-color: @green !important;
+      border-color: @green !important;
+      color: @crust !important;
+    }
+
+    .btn-info {
+      background-color: @sapphire !important;
+      border-color: @sapphire !important;
+      color: @crust !important;
+    }
+
+    .btn-warning {
+      background-color: @yellow !important;
+      border-color: @yellow !important;
+      color: @crust !important;
+    }
+
+    .btn-danger {
+      background-color: @red !important;
+      border-color: @red !important;
+      color: @crust !important;
+    }
+
+    /* ===== Forms and inputs ===== */
+    input,
+    select,
+    textarea {
+      color: @text !important;
+    }
+
+    .form-control,
+    .oo-ui-inputWidget-input {
+      background-color: @surface0 !important;
+      border-color: @surface1 !important;
+      color: @text !important;
+    }
+
+    .form-control:focus,
+    .oo-ui-inputWidget-input:focus {
+      border-color: @accent-color !important;
+      box-shadow: 0 0 0 0.2rem fade(@accent-color, 25%) !important;
+    }
+
+    .input-group-addon,
+    .input-group-text,
+    .input-group-btn .btn {
+      background-color: @surface0 !important;
+      border-color: @surface1 !important;
+      color: @text !important;
+    }
+
+    /* ===== Jumbotron (home page) ===== */
+    .jumbotron,
+    .jumbotron-fluid {
+      background-color: @mantle !important;
+      color: @text !important;
+    }
+
+    .jumbotron h1,
+    .jumbotron p {
+      color: @text !important;
+    }
+
+    /* ===== Breadcrumbs ===== */
+    .breadcrumb {
+      background-color: @surface0 !important;
+    }
+
+    .breadcrumb > li {
+      color: @subtext0 !important;
+    }
+
+    .breadcrumb > .active {
+      color: @subtext0 !important;
+    }
+
+    .breadcrumb > li > a {
+      color: @blue !important;
+    }
+
+    /* ===== Cards ===== */
+    .card {
+      background-color: @base !important;
+      border-color: @surface1 !important;
+    }
+
+    .card-header {
+      background-color: @mantle !important;
+      border-color: @surface1 !important;
+      color: @text !important;
+    }
+
+    .card-body {
+      color: @text !important;
+    }
+
+    .card-footer {
+      background-color: @mantle !important;
+      border-color: @surface1 !important;
+      color: @subtext0 !important;
+    }
+
+    /* ===== Footer ===== */
+    /* Maps: $footer-bg #E1E1E1 -> @mantle */
+    footer {
+      background-color: @mantle !important;
+      color: @subtext1 !important;
+      border-bottom-color: @mantle !important;
+      border-top-color: @mantle !important;
+      box-shadow: none !important;
+    }
+
+    footer a:link,
+    footer a:visited,
+    footer a:active {
+      color: @accent-color !important;
+      border-bottom-color: @surface1 !important;
+    }
+
+    footer a:hover {
+      color: @accent-color !important;
+      border-bottom-color: @accent-color !important;
+      background-color: transparent !important;
+    }
+
+    footer .footerhead {
+      color: @subtext0 !important;
+    }
+
+    ul.footerlinks li a:link,
+    ul.footerlinks li a:visited {
+      color: @overlay2 !important;
+    }
+
+    ul.footerlinks li a:hover,
+    ul.footerlinks li a:active {
+      background-color: @surface1 !important;
+      color: @text !important;
+    }
+
+    ul.footerlinks li.divider {
+      border-top-color: @surface1 !important;
+    }
+
+    /* ===== Diff views ===== */
+    .diff-context {
+      background-color: @base !important;
+      color: @text !important;
+    }
+
+    .diff-addedline {
+      background-color: fade(@green, 20%) !important;
+      color: @text !important;
+    }
+
+    .diff-addedline .diffchange {
+      background-color: fade(@green, 35%) !important;
+      color: @text !important;
+    }
+
+    .diff-deletedline {
+      background-color: fade(@red, 20%) !important;
+      color: @text !important;
+    }
+
+    .diff-deletedline .diffchange {
+      background-color: fade(@red, 35%) !important;
+      color: @text !important;
+    }
+
+    /* ===== MediaWiki specific ===== */
+    #mw-searchoptions {
+      background-color: @mantle !important;
+      color: @text !important;
+      border-color: @surface1 !important;
+    }
+
+    .mw-search-profile-tabs {
+      background-color: @mantle !important;
+      border-color: @surface1 !important;
+    }
+
+    .mw-prefs-buttons,
+    #preferences {
+      background-color: @base !important;
+      color: @text !important;
+    }
+
+    .mw-pt-languages-list {
+      background-color: @base !important;
+      color: @text !important;
+    }
+
+    .mw-pt-languages-label {
+      background-color: @base !important;
+      color: @subtext0 !important;
+    }
+
+    /* Recent changes */
+    .rcfilters-container,
+    .mw-rcfilters-container {
+      background-color: @base !important;
+    }
+
+    .mw-rcfilters-ui-filterTagMultiselectWidget-wrapper,
+    .oo-ui-tagMultiselectWidget-handle {
+      background-color: @surface0 !important;
+      border-color: @surface1 !important;
+    }
+
+    .mw-rcfilters-ui-filterTagMultiselectWidget-wrapper-content-title {
+      color: @text !important;
+    }
+
+    .mw-changeslist-legend,
+    .mw-collapsible {
+      background-color: @surface0 !important;
+      color: @text !important;
+      border-color: @surface1 !important;
+    }
+
+    /* ===== OO-UI elements ===== */
+    .oo-ui-layout,
+    .oo-ui-panelLayout-scrollable,
+    .oo-ui-panelLayout-framed {
+      background-color: @base !important;
+      color: @text !important;
+    }
+
+    .oo-ui-tabPanelLayout,
+    .oo-ui-tabPanelLayout-active {
+      background-color: @base !important;
+      color: @text !important;
+    }
+
+    .oo-ui-buttonElement-button {
+      background-color: @surface0 !important;
+      color: @text !important;
+      border-color: @surface1 !important;
+    }
+
+    .oo-ui-buttonElement-button:hover {
+      background-color: @surface1 !important;
+    }
+
+    .oo-ui-flaggedElement-primary > .oo-ui-buttonElement-button,
+    .oo-ui-flaggedElement-progressive > .oo-ui-buttonElement-button {
+      background-color: @accent-color !important;
+      color: @crust !important;
+      border-color: @accent-color !important;
+    }
+
+    .oo-ui-flaggedElement-destructive > .oo-ui-buttonElement-button {
+      background-color: @red !important;
+      color: @crust !important;
+      border-color: @red !important;
+    }
+
+    .oo-ui-fieldLayout-header {
+      background-color: @base !important;
+      color: @text !important;
+    }
+
+    .oo-ui-dropdownWidget-handle {
+      background-color: @surface0 !important;
+      color: @text !important;
+      border-color: @surface1 !important;
+    }
+
+    .oo-ui-menuSelectWidget {
+      background-color: @surface0 !important;
+      border-color: @surface1 !important;
+    }
+
+    .oo-ui-optionWidget {
+      color: @text !important;
+    }
+
+    .oo-ui-optionWidget:hover,
+    .oo-ui-optionWidget-highlighted {
+      background-color: @surface1 !important;
+    }
+
+    .oo-ui-optionWidget-selected {
+      background-color: @surface2 !important;
+    }
+
+    .oo-ui-labelElement-label {
+      color: @text !important;
+    }
+
+    .oo-ui-textInputWidget .oo-ui-inputWidget-input {
+      background-color: @surface0 !important;
+      color: @text !important;
+      border-color: @surface1 !important;
+    }
+
+    .oo-ui-popupWidget-popup {
+      background-color: @surface0 !important;
+      border-color: @surface1 !important;
+    }
+
+    .oo-ui-checkboxInputWidget [type="checkbox"] + span {
+      background-color: @surface0 !important;
+      border-color: @surface2 !important;
+    }
+
+    .oo-ui-checkboxInputWidget.oo-ui-widget-enabled
+      [type="checkbox"]:checked
+      + span {
+      background-color: @accent-color !important;
+      border-color: @accent-color !important;
+    }
+
+    /* RC filter menus */
+    .mw-rcfilters-ui-filterMenuSectionOptionWidget-header {
+      color: @subtext1 !important;
+      background-color: @surface0 !important;
+    }
+
+    .mw-rcfilters-ui-menuSelectWidget-footer {
+      background-color: @surface0 !important;
+      border-color: @surface1 !important;
+    }
+
+    .mw-rcfilters-ui-menuSelectWidget-footer-feedback {
+      color: @blue !important;
+    }
+
+    .mw-rcfilters-ui-filterTagMultiselectWidget-views-select-widget {
+      background-color: @surface0 !important;
+    }
+
+    /* ===== Thumbnails and images ===== */
+    .thumbinner {
+      background-color: @mantle !important;
+      border-color: @surface0 !important;
+      color: @subtext1 !important;
+    }
+
+    .thumbcaption {
+      color: @subtext1 !important;
+    }
+
+    /* ===== Structured discussions (CommentStreams) ===== */
     .cs-comment-header {
-        background-color: @base;
-        border: @blue !important;
+      background-color: @mantle !important;
+      border-color: @surface1 !important;
     }
 
     .cs-comment-details {
-        color: @text;
+      color: @subtext0 !important;
     }
 
-    #mw-searchoptions {
-        background-color: @mantle;
-        color: @text;
+    /* ===== Nav tabs (view/edit/history) ===== */
+    .nav-tabs > li > a {
+      color: @text !important;
+      border-color: @surface1 !important;
     }
 
-    .mw-prefs-buttons, #preferences {
-        background-color: @base;
-        color: @text;
+    .nav-tabs > li.active > a,
+    .nav-tabs > li.active > a:hover,
+    .nav-tabs > li.active > a:focus {
+      background-color: @base !important;
+      color: @text !important;
+      border-color: @surface1 !important;
+      border-bottom-color: @base !important;
     }
 
-    #preferences, .panel {
-        border: none !important;
+    .nav-tabs > li > a:hover,
+    .nav-tabs > li > a:focus {
+      background-color: @surface0 !important;
+      border-color: @surface0 !important;
     }
 
-    .oo-ui-layout,
-    .oo-ui-panelLayout,
-    .oo-ui-panelLayout-scrollable,
-    .oo-ui-panelLayout-framed,
-    .oo-ui-tabPanelLayout,
-    .oo-ui-buttonElement-button,
-    .oo-ui-tabPanelLayout-active,
-    .mw-rcfilters-ui-filterTagMultiselectWidget-wrapper,
-    .oo-ui-tagMultiselectWidget-handle,
-    .mw-search-profile-tabs,
-    .mw-rcfilters-ui-filterTagMultiselectWidget-wrapper-content-titl,
-    .mw-rcfilters-ui-filterTagMultiselectWidget-views-select-widget,
-    .oo-ui-fieldLayout-field,
-    .mw-rcfilters-ui-table,
-    .mw-rcfilters-ui-menuSelectWidget-group,
-    .mw-rcfilters-ui-filterMenuSectionOptionWidget-header,
-    .oo-ui-widget-enabled,
-    .oo-ui-labelElement,
-    .oo-ui-optionWidget,
-    .oo-ui-decoratedOptionWidget,
-    .oo-ui-menuSectionOptionWidget,
-    .mw-rcfilters-ui-filterMenuSectionOptionWidget,
-    .mw-rcfilters-ui-filterMenuSectionOptionWidget-name-authorship,
-    .mw-rcfilters-ui-menuSelectWidget-footer,
-    .mw-rcfilters-ui-menuSelectWidget-footer-feedback,
-    .mw-rcfilters-ui-tagItemWidget-popup,
-    .oo-ui-widget,
-    .oo-ui-floatableElement-floatable,
-    .oo-ui-popupWidget-anchored,
-    .oo-ui-popupWidget,
-    .oo-ui-popupWidget-anchored-bottom,
-    .oo-ui-dropdownWidget-handle,
-    .oo-ui-element-hidden {
-        background-color: @mantle !important;
-        color: @text !important;
+    .ca-viewsource.selected,
+    .ca-edit.selected,
+    .ca-history.selected,
+    .ca-nstab-main.selected,
+    .ca-talk.selected,
+    .ca-view.selected,
+    .selected.active {
+      background-color: @base !important;
     }
 
-    /* If you need to specify an overwrite specific to a flavor
-    *  (e.g. only when the flavor is set to latte), you can use a `when` guard clause. */
-    & when (@lookup = latte) {
-      /* ... */
+    /* ===== Muted text ===== */
+    .text-muted {
+      color: @subtext0 !important;
     }
-    /* You can also negate the statement above by using
-    *  a `when not` guard clause. */
+
+    /* ===== Horizontal rules ===== */
+    hr {
+      border-top-color: @surface1 !important;
+    }
+
+    /* ===== External link icon color ===== */
+    .fa.fa-external-link-square {
+      color: @overlay1 !important;
+    }
+
+    /* ===== Handbook index table (right sidebar) ===== */
+    /*
+     * Uses inline styles:
+     *   table: style="background-color: #f9f9f9; color: black; border: 1px solid #463c65"
+     *   headers: style="background-color:#463c65" or "background-color:#54487a"
+     *   header text: <span style="color: white;">
+     *   active page: style="color: MidnightBlue" with bold (via <b>)
+     */
+    table[style*="border: 1px solid #463c65"],
+    table[style*="background-color: #f9f9f9"] {
+      background-color: @mantle !important;
+      color: @text !important;
+      border-color: @surface1 !important;
+    }
+
+    table[style*="#f9f9f9"] th[style*="background-color:#463c65"],
+    table[style*="#f9f9f9"] th[style*="background-color: #463c65"] {
+      background-color: @accent-color !important;
+    }
+
+    table[style*="#f9f9f9"] th[style*="background-color:#54487a"],
+    table[style*="#f9f9f9"] th[style*="background-color: #54487a"] {
+      background-color: fade(@accent-color, 75%) !important;
+    }
+
+    table[style*="#f9f9f9"] th span[style*="color: white"],
+    table[style*="#f9f9f9"] th span[style*="color:white"] {
+      color: @crust !important;
+    }
+
+    table[style*="#f9f9f9"] td a {
+      color: @subtext0 !important;
+    }
+
+    table[style*="#f9f9f9"] td b {
+      color: @accent-color !important;
+    }
+
+    /* Babel box header (same inline purple) */
+    .mw-babel-box-header {
+      background-color: @accent-color !important;
+    }
+
+    .mw-babel-box-header a {
+      color: @crust !important;
+    }
+
+    .mw-babel-wrapper {
+      border-color: @surface1 !important;
+    }
+
+    /* ===== mw-collapsible inside gw-box (e.g. Wiki Help expandable section) ===== */
+    .gw-box .mw-collapsible {
+      background-color: transparent !important;
+      border-color: transparent !important;
+    }
+
+    /* Collapse/expand toggle */
+    .mw-collapsible-toggle,
+    .mw-collapsible-toggle a {
+      color: @blue !important;
+    }
+
+    /* ===== kbd elements (keyboard keys) ===== */
+    kbd,
+    kbd[style] {
+      background-color: @surface1 !important;
+      color: @text !important;
+      border-color: @surface2 !important;
+    }
+
+    /* ===== "See also" boxes with inline colors ===== */
+    .gw-box[style*="color: #4d4370"],
+    .gw-box[style*="color:#4d4370"] {
+      color: @text !important;
+    }
+
+    /* ===== Translation language bar ===== */
+    .mw-pt-languages {
+      background-color: @mantle !important;
+      border-color: @surface1 !important;
+      color: @text !important;
+    }
+
+    .mw-pt-languages-label {
+      color: @subtext0 !important;
+      background-color: @mantle !important;
+    }
+
+    .mw-pt-progress--complete {
+      color: @green !important;
+    }
+
+    .mw-pt-progress--med {
+      color: @yellow !important;
+    }
+
+    .mw-pt-progress--low {
+      color: @peach !important;
+    }
+
+    /* ===== Footer images (dark mode) ===== */
     & when not (@lookup = latte) {
-      /* ... */
+      footer {
+        background-image: none !important;
+      }
+    }
+
+    /* ===== Scrollbar (dark mode) ===== */
+    & when not (@lookup = latte) {
+      * {
+        scrollbar-color: @surface2 @mantle;
+      }
     }
   }
 }
